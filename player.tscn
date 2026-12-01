@@ -1,0 +1,84 @@
+[gd_scene format=3 uid="uid://dovirli46tx21"]
+
+[ext_resource type="Script" uid="uid://cj47l4q7bbmwe" path="res://player.gd" id="1_4flbx"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_fjcoj"]
+radius = 0.35
+height = 1.7
+
+[sub_resource type="BoxMesh" id="BoxMesh_cltes"]
+size = Vector3(0.1, 0.1, 0.45)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ig7tw"]
+emission_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4flbx"]
+emission_enabled = true
+emission = Color(0.36260703, 0.7516999, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_fjcoj"]
+material = SubResource("StandardMaterial3D_4flbx")
+size = Vector3(0.03, 0.14, 0.03)
+
+[sub_resource type="BoxMesh" id="BoxMesh_d3byx"]
+size = Vector3(0.1, 0.1, 0.45)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_onrkg"]
+emission_enabled = true
+emission = Color(0.95596105, 3.3210217e-05, 0.6810674, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ytasu"]
+material = SubResource("StandardMaterial3D_onrkg")
+size = Vector3(0.03, 0.14, 0.03)
+
+[sub_resource type="ImmediateMesh" id="ImmediateMesh_ykyjx"]
+
+[node name="Player" type="CharacterBody3D" unique_id=1585563442]
+collision_mask = 3
+script = ExtResource("1_4flbx")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1692487834]
+shape = SubResource("CapsuleShape3D_fjcoj")
+
+[node name="Head" type="Node3D" parent="." unique_id=1604957628]
+
+[node name="RayCastLeft" type="RayCast3D" parent="Head" unique_id=1890358636]
+target_position = Vector3(0, 0, -35)
+collision_mask = 4
+
+[node name="RayCastRight" type="RayCast3D" parent="Head" unique_id=1168629169]
+target_position = Vector3(0, 0, -35)
+collision_mask = 4
+
+[node name="ArmLeft" type="Node3D" parent="Head" unique_id=1664454839]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.35, -0.28, -0.45)
+
+[node name="MuzzleLeft" type="Marker3D" parent="Head/ArmLeft" unique_id=738154696]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.35)
+
+[node name="BodyMeshLeft" type="MeshInstance3D" parent="Head/ArmLeft" unique_id=1650755627]
+mesh = SubResource("BoxMesh_cltes")
+surface_material_override/0 = SubResource("StandardMaterial3D_ig7tw")
+
+[node name="RopeBarLeft" type="MeshInstance3D" parent="Head/ArmLeft" unique_id=379667921]
+mesh = SubResource("BoxMesh_fjcoj")
+
+[node name="ArmRight" type="Node3D" parent="Head" unique_id=290806077]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.35, -0.28, -0.45)
+
+[node name="MuzzleRight" type="Marker3D" parent="Head/ArmRight" unique_id=1519540930]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.35)
+
+[node name="BodyMeshRight" type="MeshInstance3D" parent="Head/ArmRight" unique_id=1433418104]
+mesh = SubResource("BoxMesh_d3byx")
+
+[node name="RopeBarRight" type="MeshInstance3D" parent="Head/ArmRight" unique_id=759271202]
+mesh = SubResource("BoxMesh_ytasu")
+
+[node name="RemoteLeft" type="RemoteTransform3D" parent="Head" unique_id=678995137]
+
+[node name="RemoteRight" type="RemoteTransform3D" parent="Head" unique_id=240226876]
+
+[node name="RopeRenderer" type="MeshInstance3D" parent="." unique_id=1022275042]
+top_level = true
+mesh = SubResource("ImmediateMesh_ykyjx")

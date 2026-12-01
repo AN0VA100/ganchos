@@ -1,0 +1,92 @@
+[gd_scene format=3 uid="uid://cycc4v0p3ry52"]
+
+[ext_resource type="Script" uid="uid://dig1502ap3cdg" path="res://main.gd" id="1_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://dovirli46tx21" path="res://player.tscn" id="2_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://c2ifxhdess5n8" path="res://nivel_torre.tscn" id="2_h2yge"]
+
+[sub_resource type="Environment" id="Environment_fjcoj"]
+fog_mode = 1
+fog_light_color = Color(0.101960786, 0.14901961, 0.22352941, 1)
+fog_density = 1.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cltes"]
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_fjcoj"]
+material = SubResource("StandardMaterial3D_cltes")
+top_radius = 10.0
+bottom_radius = 10.0
+height = 1.0
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_d3byx"]
+height = 1.0
+radius = 10.0
+
+[node name="Main" type="Node3D" unique_id=1651805058]
+script = ExtResource("1_0xm2m")
+plantilla_nivel = ExtResource("2_h2yge")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=163471228]
+environment = SubResource("Environment_fjcoj")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=519196814]
+
+[node name="CardBoardRig" type="Node3D" parent="." unique_id=1769256168]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="CardBoardRig" unique_id=1511852137]
+
+[node name="SplitScreen" type="HBoxContainer" parent="CardBoardRig/CanvasLayer" unique_id=2126274333]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 0
+
+[node name="LeftEyeContainer" type="SubViewportContainer" parent="CardBoardRig/CanvasLayer/SplitScreen" unique_id=1411549595]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+stretch = true
+
+[node name="LeftViewPort" type="SubViewport" parent="CardBoardRig/CanvasLayer/SplitScreen/LeftEyeContainer" unique_id=31270945]
+handle_input_locally = false
+size = Vector2i(960, 1080)
+render_target_update_mode = 4
+
+[node name="CameraLeft" type="Camera3D" parent="CardBoardRig/CanvasLayer/SplitScreen/LeftEyeContainer/LeftViewPort" unique_id=1254327043]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -6.6)
+
+[node name="RightEyeContainer" type="SubViewportContainer" parent="CardBoardRig/CanvasLayer/SplitScreen" unique_id=883718399]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+stretch = true
+
+[node name="RightViewPort" type="SubViewport" parent="CardBoardRig/CanvasLayer/SplitScreen/RightEyeContainer" unique_id=936138338]
+handle_input_locally = false
+size = Vector2i(960, 1080)
+render_target_update_mode = 4
+
+[node name="CameraRight" type="Camera3D" parent="CardBoardRig/CanvasLayer/SplitScreen/RightEyeContainer/RightViewPort" unique_id=1042713169]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -6.6)
+
+[node name="Player" parent="." unique_id=1585563442 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -6.6)
+
+[node name="RemoteLeft" parent="Player/Head" parent_id_path=PackedInt32Array(1585563442, 1604957628) index="4" unique_id=678995137]
+remote_path = NodePath("../../../CardBoardRig/CanvasLayer/SplitScreen/LeftEyeContainer/LeftViewPort/CameraLeft")
+
+[node name="RemoteRight" parent="Player/Head" parent_id_path=PackedInt32Array(1585563442, 1604957628) index="5" unique_id=240226876]
+remote_path = NodePath("../../../CardBoardRig/CanvasLayer/SplitScreen/RightEyeContainer/RightViewPort/CameraRight")
+
+[node name="BaseNivel0" type="StaticBody3D" parent="." unique_id=775122501]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="BaseNivel0" unique_id=397990132]
+mesh = SubResource("CylinderMesh_fjcoj")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BaseNivel0" unique_id=576293282]
+shape = SubResource("CylinderShape3D_d3byx")
+
+[editable path="Player"]

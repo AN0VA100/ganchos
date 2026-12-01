@@ -1,0 +1,151 @@
+[gd_scene format=3 uid="uid://c2ifxhdess5n8"]
+
+[ext_resource type="Script" uid="uid://c8335k3f27se4" path="res://nivel_torre.gd" id="1_mevos"]
+[ext_resource type="Script" uid="uid://dbsygudw53khh" path="res://bloque_danger_1.gd" id="2_lkfq5"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yn70p"]
+albedo_color = Color(1, 0.84313726, 0, 1)
+emission_enabled = true
+emission_energy_multiplier = 2.0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_18xja"]
+material = SubResource("StandardMaterial3D_yn70p")
+height = 0.35
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_clfum"]
+radius = 1.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ld84s"]
+albedo_color = Color(1, 0.84313726, 0, 1)
+emission_enabled = true
+emission_energy_multiplier = 2.0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_20gl1"]
+material = SubResource("StandardMaterial3D_ld84s")
+height = 0.35
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_kytyo"]
+radius = 1.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cijjy"]
+albedo_color = Color(0.14188597, 0.9999998, 0.9774205, 1)
+emission_enabled = true
+emission_energy_multiplier = 2.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_edbg0"]
+material = SubResource("StandardMaterial3D_cijjy")
+size = Vector3(2.5, 1, 2.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wn66l"]
+size = Vector3(2.5, 1, 2.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_k6pnb"]
+albedo_color = Color(0.14117648, 1, 0.9764706, 1)
+emission_enabled = true
+emission_energy_multiplier = 2.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_fjcoj"]
+material = SubResource("StandardMaterial3D_k6pnb")
+size = Vector3(2.5, 1, 2.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cltes"]
+size = Vector3(2.5, 1, 2.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_a0dta"]
+albedo_color = Color(0.14117648, 1, 0.9764706, 1)
+emission_enabled = true
+emission_energy_multiplier = 2.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_d3byx"]
+material = SubResource("StandardMaterial3D_a0dta")
+size = Vector3(2.5, 1, 2.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lecam"]
+size = Vector3(2.5, 1, 2.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dthik"]
+albedo_color = Color(1, 0, 0, 1)
+emission_enabled = true
+emission_energy_multiplier = 2.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_ytasu"]
+material = SubResource("StandardMaterial3D_dthik")
+size = Vector3(2.5, 1, 2.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_plh2c"]
+size = Vector3(2.5, 1, 2.5)
+
+[node name="NivelTorre" type="Node3D" unique_id=1150238743]
+script = ExtResource("1_mevos")
+
+[node name="CheckpointPos" type="Marker3D" parent="." unique_id=975197629]
+
+[node name="Coleccionables" type="Node3D" parent="." unique_id=604950491]
+
+[node name="Carrete1" type="Area3D" parent="Coleccionables" unique_id=903542087]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 1, 0)
+collision_layer = 4
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Coleccionables/Carrete1" unique_id=1696133584]
+mesh = SubResource("CylinderMesh_18xja")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Coleccionables/Carrete1" unique_id=716026515]
+shape = SubResource("SphereShape3D_clfum")
+
+[node name="Carrete2" type="Area3D" parent="Coleccionables" unique_id=2111657068]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 1, 0)
+collision_layer = 4
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Coleccionables/Carrete2" unique_id=1507261829]
+mesh = SubResource("CylinderMesh_20gl1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Coleccionables/Carrete2" unique_id=2101036210]
+shape = SubResource("SphereShape3D_kytyo")
+
+[node name="PisoGiratorio" type="Node3D" parent="." unique_id=1872889467]
+
+[node name="BloqueSeguro1" type="StaticBody3D" parent="PisoGiratorio" unique_id=761848004]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -6.6)
+collision_layer = 6
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="PisoGiratorio/BloqueSeguro1" unique_id=1844794511]
+mesh = SubResource("BoxMesh_edbg0")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PisoGiratorio/BloqueSeguro1" unique_id=1687592627]
+shape = SubResource("BoxShape3D_wn66l")
+
+[node name="BloqueSeguro2" type="StaticBody3D" parent="PisoGiratorio" unique_id=2057679275]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, 0.5, 0)
+collision_layer = 6
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="PisoGiratorio/BloqueSeguro2" unique_id=1229384444]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -6.5)
+mesh = SubResource("BoxMesh_fjcoj")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PisoGiratorio/BloqueSeguro2" unique_id=598576470]
+shape = SubResource("BoxShape3D_cltes")
+
+[node name="BloqueSeguro3" type="StaticBody3D" parent="PisoGiratorio" unique_id=795768294]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0.5)
+collision_layer = 6
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="PisoGiratorio/BloqueSeguro3" unique_id=394863049]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 0.5, 0)
+mesh = SubResource("BoxMesh_d3byx")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PisoGiratorio/BloqueSeguro3" unique_id=30671781]
+shape = SubResource("BoxShape3D_lecam")
+
+[node name="BloqueDanger1" type="StaticBody3D" parent="PisoGiratorio" unique_id=1823962027]
+collision_layer = 12
+script = ExtResource("2_lkfq5")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="PisoGiratorio/BloqueDanger1" unique_id=2117422018]
+mesh = SubResource("BoxMesh_ytasu")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PisoGiratorio/BloqueDanger1" unique_id=308479194]
+shape = SubResource("BoxShape3D_plh2c")
+
+[node name="AreaSensora" type="Area3D" parent="PisoGiratorio/BloqueDanger1" unique_id=253586795]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PisoGiratorio/BloqueDanger1/AreaSensora" unique_id=289159800]
